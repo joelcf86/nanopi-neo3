@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Firmware / DTS build artifacts
+dts/.cache/
+dts/build/
+img/*.img
+img/*.img.gz
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Datos locales de pruebas
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

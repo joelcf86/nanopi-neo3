@@ -1,0 +1,88 @@
+# NEXO-3 · configuración de prueba end-to-end (SIL)
+# Usada por tests/e2e.sh: simulador Modbus TCP en 127.0.0.1:15020 + mosquitto local.
+
+[gateway]
+name = "nexo-e2e"
+data_dir = "/tmp/nexo-e2e"
+log_level = "DEBUG"
+heartbeat_s = 3
+publish_mode = "batch"
+
+[mqtt]
+host = "127.0.0.1"
+port = 11883
+base_topic = "nexo"
+qos = 1
+retain = false
+keepalive = 20
+publish_timeout_s = 3.0
+max_inflight = 20
+
+[poll]
+interval_ms = 250
+retries = 1
+retry_backoff_ms = 100
+reconnect_backoff_s = 1
+
+[metrics]
+enabled = true
+host = "127.0.0.1"
+port = 19101
+
+# ---------------------------------------------------------------------------
+# Los registros coinciden con tests/sim_modbus.py
+# ---------------------------------------------------------------------------
+[[devices]]
+name = "plc1"
+transport = "tcp"
+host = "127.0.0.1"
+port = 15020
+unit = 1
+timeout_s = 1.0
+max_gap = 8
+
+  [[devices.points]]
+  name = "temp_motor"
+  function = "holding"
+  address = 0
+  type = "int16"
+  scale = 0.1
+  unit = "C"
+  precision = 1
+  deadband = 0.05
+
+  [[devices.points]]
+  name = "presion"
+  function = "holding"
+  address = 1
+  type = "uint16"
+  scale = 0.01
+  unit = "bar"
+  precision = 2
+  deadband = 0.005
+
+  [[devices.points]]
+  name = "contador"
+  function = "holding"
+  address = 2
+  type = "uint32"
+
+  [[devices.points]]
+  name = "caudal"
+  function = "holding"
+  address = 10
+  type = "float32"
+  word_order = "big"
+  unit = "m3/h"
+  precision = 2
+  deadband = 0.001
+
+  [[devices.points]]
+  name = "marcha"
+  function = "coil"
+  address = 0
+
+  [[devices.points]]
+  name = "fallo"
+  function = "discrete"
+  address = 0

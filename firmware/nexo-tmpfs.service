@@ -1,0 +1,15 @@
+[Unit]
+Description=NEXO-3: tmpfs para rutas volátiles (fase 1)
+Documentation=file:///opt/nexo/firmware/README.md
+DefaultDependencies=no
+After=systemd-remount-fs.service
+Before=systemd-journald.service sysinit.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/nexo/firmware/rootfs-ro.sh tmpfs
+
+[Install]
+WantedBy=sysinit.target

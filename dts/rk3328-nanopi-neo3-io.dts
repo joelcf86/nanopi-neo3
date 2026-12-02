@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * NanoPi NEO3 - 26-pin industrial I/O overlay.
+ *
+ * Use this instead of the full DTB when running the vendor kernel
+ * (friendlyelec,nanopi-neo3 dtbo over the rk3328-nanopi-r2s base):
+ *
+ *   dtc -@ -I dts -O dtb -o rk3328-nanopi-neo3-io.dtbo \
+ *       rk3328-nanopi-neo3-io.dts
+ *   # boot: fdt addr ...; fdt resize; fdt apply ...
+ *
+ * Enables: uart1 (RS-485), i2c0 (RTC), spi0 (HAT).
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	/* Igual que el DTB base del fabricante; si no, `fdt apply` falla. */
+	compatible = "friendlyelec,nanopi-neo3", "rockchip,rk3328";
+
+	fragment@0 {
+		target = <&uart1>;
+		__overlay__ {
+			/*
+			 * Solo TX/RX: el DTBO del fabricante muxa únicamente
+			 * uart1_xfer (GPIO3_A4/A6). El HAT usa un transceptor
+			 * con auto-dirección, así que RTS/CTS no hacen falta.
+			 */
+			pinctrl-0 = <&uart1_xfer>;
+			pinctrl-names = "default";
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target = <&i2c0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			clock-frequency = <100000>;
+			pinctrl-0 = <&i2c0_xfer>;
+			pinctrl-names = "default";
+			status = "okay";
+
+			rtc@68 {
+				compatible = "maxim,ds3231";
+				reg = <0x68>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			max-freq = <50000000>;
+			pinctrl-0 = <&spi0m2_clk &spi0m2_cs0 &spi0m2_tx &spi0m2_rx>;
+			pinctrl-names = "default";
+			status = "okay";
+
+			spidev@0 {
+				compatible = "rohm,dh2228fv";
+				reg = <0>;
+				spi-max-frequency = <10000000>;
+			};
+		};
+	};
+};

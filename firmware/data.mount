@@ -1,0 +1,17 @@
+[Unit]
+Description=NEXO-3 data partition (/data)
+Documentation=file:///opt/nexo/firmware/README.md
+Before=nexo-gateway.service mosquitto.service
+After=systemd-remount-fs.service
+
+[Mount]
+# Crear la partición con:  mkfs.ext4 -L NEXO-DATA /dev/mmcblk0p3
+# Si la partición no existe todavía, la unidad falla y el gateway no arranca:
+# es intencional (mejor no arrancar que escribir en la microSD).
+What=/dev/disk/by-label/NEXO-DATA
+Where=/data
+Type=ext4
+Options=noatime,nodiratime,commit=60,errors=remount-ro
+
+[Install]
+WantedBy=local-fs.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=NEXO-3: rootfs en solo lectura (fase 2)
+Documentation=file:///opt/nexo/firmware/README.md
+Requires=data.mount
+After=data.mount local-fs.target systemd-sysusers.service systemd-tmpfiles-setup.service systemd-machine-id-commit.service nexo-tmpfs.service
+Before=multi-user.target mosquitto.service nexo-gateway.service
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/nexo/firmware/rootfs-ro.sh ro
+
+[Install]
+WantedBy=multi-user.target

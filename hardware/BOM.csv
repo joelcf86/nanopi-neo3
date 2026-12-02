@@ -1,0 +1,29 @@
+Item,RefDes,Descripcion,Fabricante,MPN,Cant,PrecioUnitUSD,Proveedor,Notas
+1,U1,SBC NanoPi NEO3 RK3328 2GB,FriendlyElec,NanoPi NEO3 2GB,1,45.00,FriendlyElec,Base del gateway; sin video
+2,U2,microSD 32GB High Endurance,SanDisk,Max Endurance 32GB,1,12.00,Mouser,Clase A1; reemplazo anual
+3,U3,Transceptor RS-485 aislado 2.5kV,Analog Devices,ADM2587E,1,8.50,DigiKey,Alternativa economica: MAX3485E + ADuM1201
+4,U4,DC/DC aislado 5V 1W,Sunlord,B0505S-1W,1,3.20,LCSC,Alimenta el lado aislado del RS-485
+5,U5,DC/DC buck 24V->5V 3A,TI,TPS54360DDA,1,2.80,DigiKey,Hasta 60V entrada; 5V/3A
+6,U6,RTC I2C con temperatura,Maxim,DS3231SN,1,4.10,Mouser,El RK805 del PMIC no tiene pila: sin DS3231 la hora se pierde en cada corte
+7,BT1,Portapilas CR2032 SMD,Keystone,5000,1,0.60,Mouser,Respaldo del DS3231 (10 anos tipico)
+8,D1,TVS bidireccional 33V,STMicroelectronics,SMBJ33A,1,0.35,LCSC,Proteccion de entrada 24V
+9,D2,TVS asimetrica RS-485,Semtech,SM712,1,0.90,Mouser,Protege A/B contra +-15kV
+10,D3,Array ESD USB,STMicroelectronics,USBLC6-2SC6,1,0.40,LCSC,Proteccion del puerto USB de servicio
+11,F1,Fusible reseteable 1.1A,Bourns,MF-MSMF110,1,0.25,LCSC,Entrada 24V
+12,F2,PTC 350mA RS-485,Bourns,MF-MSMF035,1,0.20,LCSC,Proteccion del bus
+13,L1,Choque de modo comun 100ohm,TDK,ACM2520-101-2P,1,0.55,Mouser,Filtro EMI del RS-485
+14,R1-R4,Resistencia 4k7 1% 0603,Yageo,RC0603FR-074K7L,4,0.01,LCSC,Pull-ups I2C0
+15,R5-R6,Resistencia 680ohm 1% 0603,Yageo,RC0603FR-07680RL,2,0.01,LCSC,Bias del bus RS-485 (un solo nodo)
+16,R7,Resistencia 120ohm 1% 0603,Yageo,RC0603FR-07120RL,2,0.01,LCSC,Terminacion con jumper
+17,J1,Jumper 2 pines 2.54mm,Wurth,61300211121,1,0.15,Mouser,Habilita terminacion 120ohm
+18,J2-Bus,Borne 5.08mm 3 pines (A/B/GND),Phoenix Contact,1755749,1,1.10,Mouser,Conector industrial
+19,J3-Pwr,Borne 5.08mm 2 pines (24V/GND),Phoenix Contact,1755736,1,0.95,Mouser,Entrada 24V
+20,J4-IO,Header 2x13 2.54mm,Wurth,612026216821,1,1.30,Mouser,Encaje sobre el header del NEO3
+21,LED1,LED verde 0805,Wurth,150080GS75000,1,0.10,LCSC,Estado MQTT
+22,LED2,LED ambar 0805,Wurth,150080AS75000,1,0.10,LCSC,Estado Modbus
+23,PCB,HAT 4 capas 65x56mm 1.6mm,JLCPCB,Custom,1,3.50,JLCPCB,Plano de masa continuo
+24,ENC,Caja DIN rail 4 modulos,Italtronic,25.0400000,1,6.50,Mouser,Con riel DIN 35mm
+25,HS,Disipador 14x14x10mm con adhesivo,Wakefield,ATS-PCB,1,1.20,Mouser,RK3328 sin disipador hace throttling
+26,SSD,SSD USB3 120GB (opcional),Kingston,A400 120GB,1,22.00,Amazon,Opcional: datos historicos locales
+27,C1-C8,Capacitor 100nF 0603,Murata,GRM188R71C104KA01D,8,0.02,LCSC,Desacople
+28,C9-C10,Capacitor 220uF 25V panasonic,Panasonic,EEU-FR1E221,2,0.40,Mouser,Bulk de entrada y salida

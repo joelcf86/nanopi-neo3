@@ -1,0 +1,58 @@
+[Unit]
+Description=NEXO-3 industrial gateway (Modbus TCP/RTU -> MQTT)
+Documentation=file:///opt/nexo/README.md
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+Restart=always
+RestartSec=5
+
+User=nexo
+Group=nexo
+SupplementaryGroups=dialout
+
+WorkingDirectory=/opt/nexo
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/nexo/.venv/bin/python -m gateway.main -c /etc/nexo/config.toml
+
+# --- endurecimiento -------------------------------------------------------
+NoNewPrivileges=yes
+PrivateTmp=yes
+# NO usar PrivateDevices=yes: bloquearía /dev/ttyS1 (RS-485).
+PrivateDevices=no
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/data/nexo
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+
+# --- acceso a dispositivos ------------------------------------------------
+DeviceAllow=/dev/ttyS1 rw
+DeviceAllow=/dev/ttyS2 rw
+DeviceAllow=/dev/ttyS3 rw
+DeviceAllow=/dev/ttyUSB0 rw
+DeviceAllow=char-tty rw
+
+[Install]
+WantedBy=multi-user.target

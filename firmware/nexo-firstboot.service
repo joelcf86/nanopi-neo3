@@ -1,0 +1,18 @@
+[Unit]
+Description=NEXO-3 first boot provisioning
+Documentation=file:///opt/nexo/firmware/README.md
+ConditionPathExists=!/data/.firstboot-done
+Requires=data.mount
+After=data.mount local-fs.target
+Before=nexo-gateway.service mosquitto.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/nexo/firmware/firstboot.sh
+TimeoutStartSec=300
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

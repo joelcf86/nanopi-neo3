@@ -1,0 +1,128 @@
+# NEXO-3 · configuración de ejemplo
+# Copiar a /etc/nexo/config.toml y ajustar. Validar con: python -m gateway.main --check
+
+[gateway]
+name = "nexo-01"                 # identificador del equipo (va en los topics)
+data_dir = "/data/nexo"          # SSD/USB o partición de datos (persistente)
+                                 # en la imagen del fabricante (sin /data): /var/lib/nexo
+log_level = "INFO"
+heartbeat_s = 60                 # publica aunque no cambie nada (keep-alive de valores)
+publish_mode = "batch"           # batch = 1 mensaje por dispositivo; point = 1 por punto
+
+[mqtt]
+host = "127.0.0.1"               # mosquitto local en el NEO3
+port = 1883
+base_topic = "nexo"
+qos = 1
+retain = false
+keepalive = 30
+publish_timeout_s = 5.0
+# username = "nexo"
+# password = "cambiame"
+# tls = true
+# ca_file = "/etc/nexo/ca.crt"
+
+[poll]
+interval_ms = 1000
+retries = 2
+retry_backoff_ms = 250
+reconnect_backoff_s = 5
+
+[metrics]
+enabled = true
+host = "127.0.0.1"
+port = 9101
+
+# ---------------------------------------------------------------------------
+# PLC por Ethernet (Modbus TCP)
+# ---------------------------------------------------------------------------
+[[devices]]
+name = "plc1"
+transport = "tcp"
+host = "192.168.10.10"
+port = 502
+unit = 1
+timeout_s = 0.8
+max_gap = 8
+
+  [[devices.points]]
+  name = "temp_motor"
+  function = "holding"
+  address = 0
+  type = "int16"
+  scale = 0.1
+  unit = "C"
+  precision = 1
+  deadband = 0.2
+
+  [[devices.points]]
+  name = "presion"
+  function = "holding"
+  address = 1
+  type = "uint16"
+  scale = 0.01
+  unit = "bar"
+  precision = 2
+  deadband = 0.02
+
+  [[devices.points]]
+  name = "contador"
+  function = "holding"
+  address = 2
+  type = "uint32"
+  word_order = "big"
+
+  [[devices.points]]
+  name = "caudal"
+  function = "holding"
+  address = 10
+  type = "float32"
+  word_order = "big"             # probar "little" si el valor sale absurdo
+  unit = "m3/h"
+  precision = 2
+  deadband = 0.05
+
+  [[devices.points]]
+  name = "marcha"
+  function = "coil"
+  address = 0
+
+# ---------------------------------------------------------------------------
+# Variador por RS-485 (Modbus RTU, UART1 del header con RS-485 del HAT)
+# ---------------------------------------------------------------------------
+[[devices]]
+name = "vfd1"
+transport = "rtu"
+serial_port = "/dev/ttyS1"
+baudrate = 19200
+parity = "N"
+stopbits = 1
+bytesize = 8
+unit = 2
+timeout_s = 0.5
+max_gap = 4
+
+  [[devices.points]]
+  name = "frecuencia"
+  function = "holding"
+  address = 0
+  type = "uint16"
+  scale = 0.01
+  unit = "Hz"
+  precision = 2
+  deadband = 0.05
+
+  [[devices.points]]
+  name = "corriente"
+  function = "holding"
+  address = 1
+  type = "uint16"
+  scale = 0.01
+  unit = "A"
+  precision = 2
+  deadband = 0.05
+
+  [[devices.points]]
+  name = "fallo"
+  function = "discrete"
+  address = 0
